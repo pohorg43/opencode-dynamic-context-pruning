@@ -33,6 +33,7 @@ import {
     handleManualToggleCommand,
     handleManualTriggerCommand,
     handleRecompressCommand,
+    handleReadCommand,
     handleStatsCommand,
     handleSweepCommand,
 } from "./commands"
@@ -342,6 +343,14 @@ export function createCommandExecuteHandler(
 
             if (subcommand === "recompress") {
                 await handleRecompressCommand({
+                    ...commandCtx,
+                    args: subArgs,
+                })
+                return
+            }
+
+            if (subcommand === "read") {
+                await handleReadCommand({
                     ...commandCtx,
                     args: subArgs,
                 })
