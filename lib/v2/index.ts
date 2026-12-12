@@ -33,6 +33,7 @@ import { matchesGlob } from "../protected-patterns"
 import { history, project } from "./messages"
 import { analyzeContextTokens } from "../commands/context"
 import { buildStatsReport } from "../commands/stats"
+import { applySessionUsage } from "../cost-metrics"
 import { rpc } from "./rpc"
 import { runV2SessionHook } from "./session-hook"
 
@@ -330,6 +331,7 @@ export async function setup(ctx: Plugin.Context) {
             serial(sessionID, async () => {
                 const { state, messages } = await load(sessionID)
                 syncCompressionBlocks(state, logger, messages)
+                applySessionUsage(state, messages)
                 return {
                     manualMode: !!state.manualMode,
                     canCompress:

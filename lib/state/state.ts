@@ -1,7 +1,12 @@
 import type { SessionState, ToolParameterEntry, WithParts } from "./types"
 import type { Logger } from "../logger"
 import { applyPendingCompressionDurations } from "../compress/timing"
-import { loadManualModeSetting, loadSessionState, saveSessionState } from "./persistence"
+import {
+    loadManualModeSetting,
+    loadSessionState,
+    mergePersistedStats,
+    saveSessionState,
+} from "./persistence"
 import {
     isSubAgentSession,
     findLastCompactionSummary,
@@ -82,6 +87,13 @@ export function createSessionState(idFormat: IdFormat = "xml"): SessionState {
         stats: {
             pruneTokenCounter: 0,
             totalPruneTokens: 0,
+            costUsd: 0,
+            inputTokens: 0,
+            outputTokens: 0,
+            reasoningTokens: 0,
+            cacheReadTokens: 0,
+            cacheWriteTokens: 0,
+            requestCount: 0,
         },
         compressionTiming: {
             startsByCallId: new Map<string, number>(),
@@ -121,6 +133,13 @@ export function resetSessionState(state: SessionState): void {
     state.stats = {
         pruneTokenCounter: 0,
         totalPruneTokens: 0,
+        costUsd: 0,
+        inputTokens: 0,
+        outputTokens: 0,
+        reasoningTokens: 0,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        requestCount: 0,
     }
     state.toolParameters.clear()
     state.subAgentResultCache.clear()
@@ -183,10 +202,7 @@ export async function ensureSessionInitialized(
     state.nudges.iterationNudgeAnchors = new Set<string>(
         persisted.nudges.iterationNudgeAnchors || [],
     )
-    state.stats = {
-        pruneTokenCounter: persisted.stats?.pruneTokenCounter || 0,
-        totalPruneTokens: persisted.stats?.totalPruneTokens || 0,
-    }
+    state.stats = mergePersistedStats(persisted.stats)
 
     const applied = applyPendingCompressionDurations(state)
     if (applied > 0) {
