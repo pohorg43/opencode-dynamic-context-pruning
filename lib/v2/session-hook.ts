@@ -67,7 +67,6 @@ export async function runV2SessionHook(
         model: event.model,
     })
     stripHallucinations(view.messages, state.idFormat)
-    assignMessageRefs(state, view.messages)
     if (kind === "context") {
         const dropped = reconcileCompressionBlocks(
             state,
@@ -87,6 +86,7 @@ export async function runV2SessionHook(
     syncToolCache(state, config, logger, view.messages)
     buildToolIdList(state, view.messages)
     prune(state, logger, config, view.messages, view.summaryBase)
+    assignMessageRefs(state, view.messages)
     await injectExtendedSubAgentResults(
         client,
         state,

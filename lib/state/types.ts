@@ -112,4 +112,5 @@ export interface SessionState {
     currentTurn: number
     modelContextLimit: number | undefined
     systemPromptTokens: number | undefined
+    systemPromptNudge: string | null
 }

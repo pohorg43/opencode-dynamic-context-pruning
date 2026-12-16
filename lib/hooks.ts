@@ -93,17 +93,21 @@ export function createSystemPromptHandler(
                 : config.compress.permission
 
         if (effectivePermission === "deny") {
+            state.systemPromptNudge = null
             return
         }
 
         prompts.reload()
         const runtimePrompts = prompts.getRuntimePrompts()
-        const newPrompt = renderSystemPrompt(
+        let newPrompt = renderSystemPrompt(
             runtimePrompts,
             buildProtectedToolsExtension(config.compress.protectedTools),
             !!state.manualMode,
             state.isSubAgent && config.experimental.allowSubAgents,
         )
+        if (state.systemPromptNudge) {
+            newPrompt += "\n\n" + state.systemPromptNudge
+        }
         if (output.system.length > 0) {
             output.system[output.system.length - 1] += "\n\n" + newPrompt
         } else {

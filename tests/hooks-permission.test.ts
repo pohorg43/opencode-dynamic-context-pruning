@@ -129,6 +129,7 @@ function buildPromptStore() {
 
 test("system prompt handler injects nudges for main session with bundled internal prompts", async () => {
     const state = createSessionState()
+    state.systemPromptNudge = "<dcp-system-reminder>NUDGE_SENTINEL</dcp-system-reminder>"
     const handler = createSystemPromptHandler(
         state,
         new Logger(false),
@@ -151,6 +152,7 @@ test("system prompt handler injects nudges for main session with bundled interna
     )
 
     assert.match(output.system[output.system.length - 1], /DCP-RUNTIME-PROMPT/)
+    assert.match(output.system[output.system.length - 1], /NUDGE_SENTINEL/)
 })
 
 test("system prompt handler skips injection for internal agent calls", async () => {
