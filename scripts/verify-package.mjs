@@ -24,6 +24,7 @@ const requiredRepoFiles = [
 ]
 
 const requiredTarballFiles = [
+    "dcp.schema.json",
     "package.json",
     "dist/index.js",
     "dist/index.d.ts",

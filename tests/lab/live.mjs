@@ -16,7 +16,7 @@ await run("npm", [
     "/artifacts/tarquinen-opencode-dcp-3.1.15.tgz",
 ])
 const logger = "/lab/plugins/node_modules/opencode-request-logger"
-const dcp = "/lab/plugins/node_modules/@tarquinen/opencode-dcp"
+const dcp = "/lab/plugins/node_modules/@pohorg43/opencode-dcp"
 const { createRelay } = await import(pathToFileURL(join(logger, "relay.mjs")))
 const root = "/lab/live"
 const directory = join(root, "project")

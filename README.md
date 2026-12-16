@@ -1,7 +1,13 @@
-# Dynamic Context Pruning Plugin
+# Dynamic Context Pruning Plugin (pohorg43 fork)
+
+> Patched fork of [Tarquinen/opencode-dynamic-context-pruning](https://github.com/Tarquinen/opencode-dynamic-context-pruning),
+> based on v3.2.2. Includes OpenCode V2 fixes, percentage context limits
+> (35% / 70%), LRU-memoized + bounded tokenizer with shared instance, P0 nudge
+> leak fix (request-only system prompt), `/dcp read` and `read_original` tool.
+> Original author and license (AGPL-3.0-or-later) are preserved.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/dansmolsky)
-[![npm version](https://img.shields.io/npm/v/@tarquinen/opencode-dcp.svg)](https://www.npmjs.com/package/@tarquinen/opencode-dcp)
+[![npm version](https://img.shields.io/npm/v/@pohorg43/opencode-dcp.svg)](https://www.npmjs.com/package/@pohorg43/opencode-dcp)
 
 Automatically reduces token usage in OpenCode by managing conversation context.
 
@@ -12,7 +18,7 @@ Automatically reduces token usage in OpenCode by managing conversation context.
 Install from the OpenCode V2 CLI:
 
 ```bash
-opencode plugin add @tarquinen/opencode-dcp@latest
+opencode plugin add @pohorg43/opencode-dcp@latest
 ```
 
 This installs the package and adds it to your global OpenCode config.
@@ -78,7 +84,7 @@ Each level overrides the previous, so project settings take priority over global
 
 ```jsonc
 {
-    "$schema": "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json",
+    "$schema": "https://raw.githubusercontent.com/pohorg43/opencode-dynamic-context-pruning/master/dcp.schema.json",
     // Enable or disable the plugin
     "enabled": true,
     // Automatically update npm-installed DCP when a newer npm latest is available.
